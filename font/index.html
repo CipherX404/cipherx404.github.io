@@ -1,1 +1,145 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Metnini havalı yazı stillerine dönüştür. Instagram, TikTok ve sosyal medya için ücretsiz font oluşturucu.">
+  <meta name="theme-color" content="#101018">
+  <title>Fontly — Fancy Font Generator</title>
+  <style>
+    :root{color-scheme:dark;--bg:#101018;--panel:#191923;--panel2:#20202c;--line:#303040;--text:#f5f5fb;--muted:#a4a4b7;--accent:#a78bfa;--accent2:#7c5cff}
+    *{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% -20%,#30244d 0,transparent 42%),var(--bg);color:var(--text);font:15px/1.55 Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,sans-serif}
+    .wrap{width:min(1040px,calc(100% - 32px));margin:auto}.top{height:76px;border-bottom:1px solid #ffffff12;display:flex;align-items:center;justify-content:space-between}
+    .logo{font-size:22px;font-weight:850;letter-spacing:-1px}.logo span{color:var(--accent)}.top small{color:var(--muted)}
+    header{text-align:center;padding:68px 0 34px} .eyebrow{color:#c4b5fd;font-weight:700;letter-spacing:2px;text-transform:uppercase;font-size:11px}
+    h1{font-size:clamp(36px,6vw,58px);line-height:1.06;letter-spacing:-2px;margin:14px 0}.grad{background:linear-gradient(90deg,#fff,#c4b5fd 55%,#9b8cff);-webkit-background-clip:text;background-clip:text;color:transparent}
+    header p{color:var(--muted);max-width:590px;margin:14px auto 0}
+    .editor{background:linear-gradient(145deg,#211d31,#191923);border:1px solid #ffffff1b;border-radius:20px;padding:20px;box-shadow:0 22px 70px #0005}
+    label{display:block;font-size:13px;font-weight:700;margin:0 0 9px;color:#d9d9e7}
+    textarea{width:100%;min-height:112px;resize:vertical;background:#11111a;border:1px solid #383649;border-radius:12px;padding:16px;color:white;font:17px/1.5 inherit;outline:none}
+    textarea:focus{border-color:var(--accent);box-shadow:0 0 0 3px #a78bfa20}
+    .editor-foot{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:12px;color:var(--muted);font-size:12px}
+    button{border:0;cursor:pointer;font:inherit;font-weight:700;border-radius:9px;padding:10px 15px;transition:.18s}
+    button:hover{transform:translateY(-1px);filter:brightness(1.1)}.primary{background:var(--accent);color:#171322}.ghost{background:#ffffff0d;color:#ddd;border:1px solid #ffffff18}
+    .toolbar{display:flex;gap:10px;align-items:center;justify-content:space-between;margin:28px 0 14px;flex-wrap:wrap}
+    .toolbar h2{font-size:19px;margin:0;letter-spacing:-.4px}.search{background:#191923;border:1px solid var(--line);color:white;border-radius:9px;padding:10px 12px;min-width:min(260px,100%);outline:none}
+    .filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}.filter{background:#191923;color:#bdbdcc;border:1px solid var(--line);padding:7px 12px;font-size:12px}.filter.active{background:#a78bfa20;border-color:#a78bfa;color:#d9ceff}
+    .list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.item{background:var(--panel);border:1px solid var(--line);border-radius:13px;padding:14px;min-width:0}
+    .item-head{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:9px}.name{font-size:12px;color:var(--muted);font-weight:700}.preview{font-size:20px;overflow-wrap:anywhere;min-height:32px;line-height:1.4;margin-bottom:12px;white-space:pre-wrap}
+    .item-actions{display:flex;justify-content:flex-end}.copy{padding:7px 11px;font-size:12px;background:#ffffff0c;border:1px solid #ffffff1b;color:#eee}.copy.done{background:#183d2c;color:#9af0bd;border-color:#286342}
+    .empty{grid-column:1/-1;text-align:center;padding:35px;color:var(--muted);background:var(--panel);border-radius:12px}
+    footer{text-align:center;color:#77778b;font-size:12px;padding:40px 0 28px}
+    @media(max-width:640px){header{padding:48px 0 28px}.list{grid-template-columns:1fr}.editor{padding:14px}.editor-foot{align-items:flex-start;flex-direction:column}.editor-foot button{width:100%}.top small{display:none}}
+  </style>
+</head>
+<body>
+  <nav class="top wrap"><div class="logo">font<span>ly.</span></div><small>Ücretsiz yazı stili oluşturucu</small></nav>
+  <main class="wrap">
+    <header><div class="eyebrow">✦ TEXT STYLING STUDIO</div><h1>Yazını <span class="grad">tarzına dönüştür.</span></h1><p>Metnini yaz, onlarca farklı havalı yazı stilini anında gör ve tek tıkla kopyala.</p></header>
+    <section class="editor">
+      <label for="source">METNİN</label>
+      <textarea id="source" maxlength="500" placeholder="Buraya bir şeyler yaz...">Hello World</textarea>
+      <div class="editor-foot"><span><b id="count">11</b> / 500 karakter · Sonuçlar otomatik güncellenir</span><button class="primary" id="clear">Metni temizle ↗</button></div>
+    </section>
+    <section>
+      <div class="toolbar"><h2>Yazı stilleri <span id="total" style="color:#85859b;font-size:13px;font-weight:500"></span></h2><input class="search" id="search" type="search" placeholder="Stil ara..."></div>
+      <div class="filters" id="filters">
+        <button class="filter active" data-filter="all">Tümü</button><button class="filter" data-filter="bold">Kalın</button><button class="filter" data-filter="script">El yazısı</button><button class="filter" data-filter="decor">Sembollü</button><button class="filter" data-filter="other">Diğer</button>
+      </div>
+      <div class="list" id="results" aria-live="polite"></div>
+    </section>
+  </main>
+  <footer class="wrap">Fontly · Metinlerin tarayıcında işlenir, hiçbir yere gönderilmez.</footer>
+<script>
+(() => {
+  const source = document.querySelector('#source');
+  const results = document.querySelector('#results');
+  const count = document.querySelector('#count');
+  const total = document.querySelector('#total');
+  const search = document.querySelector('#search');
+  let filter = 'all';
 
+  const ranges = {
+    bold: [0x1D400,0x1D41A], italic:[0x1D434,0x1D44E],
+    boldItalic:[0x1D468,0x1D482], script:[0x1D49C,0x1D4B6],
+    boldScript:[0x1D4D0,0x1D4EA], fraktur:[0x1D504,0x1D51E],
+    double:[0x1D538,0x1D552], sans:[0x1D5A0,0x1D5BA],
+    sansBold:[0x1D5D4,0x1D5EE], sansItalic:[0x1D608,0x1D622],
+    mono:[0x1D670,0x1D68A]
+  };
+  const exceptions = {
+    script:{B:0x212C,E:0x2130,F:0x2131,H:0x210B,I:0x2110,L:0x2112,M:0x2133,R:0x211B,e:0x212F,g:0x210A,o:0x2134},
+    fraktur:{C:0x212D,H:0x210C,I:0x2111,R:0x211C,Z:0x2128},
+    double:{C:0x2102,H:0x210D,N:0x2115,P:0x2119,Q:0x211A,R:0x211D,Z:0x2124}
+  };
+  function mapAlphabet(text, style) {
+    const [upper,lower] = ranges[style] || [];
+    return Array.from(text, ch => {
+      if (/[A-Z]/.test(ch)) return String.fromCodePoint(exceptions[style]?.[ch] || upper + ch.charCodeAt(0)-65);
+      if (/[a-z]/.test(ch)) return String.fromCodePoint(exceptions[style]?.[ch] || lower + ch.charCodeAt(0)-97);
+      return ch;
+    }).join('');
+  }
+  const styles = [
+    ['Bold','bold','bold'],['Italic','bold','bold'],['Bold Italic','bold','boldItalic'],
+    ['Script','script','script'],['Bold Script','script','boldScript'],['Fraktur','other','fraktur'],
+    ['Double Struck','other','double'],['Sans Serif','other','sans'],['Sans Serif Bold','bold','sansBold'],
+    ['Sans Serif Italic','script','sansItalic'],['Monospace','other','mono'],
+    ['Small Caps','other','small'],['Circled','other','circled'],['Negative Circled','other','negative'],
+    ['Squared','other','squared'],['Fullwidth','other','fullwidth'],
+    ['Underline','decor','underline'],['Double Underline','decor','doubleUnderline'],
+    ['Strike Through','decor','strike'],['Slash Through','decor','slash'],
+    ['Stars','decor','stars'],['Hearts','decor','hearts'],['Brackets','decor','brackets'],
+    ['Bubble Spacing','other','spacing']
+  ];
+  const small = {'a':'ᴀ','b':'ʙ','c':'ᴄ','d':'ᴅ','e':'ᴇ','f':'ꜰ','g':'ɢ','h':'ʜ','i':'ɪ','j':'ᴊ','k':'ᴋ','l':'ʟ','m':'ᴍ','n':'ɴ','o':'ᴏ','p':'ᴘ','q':'ǫ','r':'ʀ','s':'s','t':'ᴛ','u':'ᴜ','v':'ᴠ','w':'ᴡ','x':'x','y':'ʏ','z':'ᴢ'};
+  function convert(text, type) {
+    if (ranges[type]) return mapAlphabet(text,type);
+    if (type==='small') return Array.from(text,c=>small[c.toLowerCase()]||c).join('');
+    if (type==='circled'||type==='negative') return Array.from(text,c=>{const n=c.toLowerCase().charCodeAt(0)-97;return n>=0&&n<26?String.fromCodePoint((type==='circled'?0x24D0:0x1F150)+n):c;}).join('');
+    if (type==='squared') return Array.from(text,c=>{const n=c.toUpperCase().charCodeAt(0)-65;return n>=0&&n<26?String.fromCodePoint(0x1F130+n):c;}).join('');
+    if (type==='fullwidth') return Array.from(text,c=>c===' '?c:(c.charCodeAt(0)>=33&&c.charCodeAt(0)<=126?String.fromCharCode(c.charCodeAt(0)+0xFEE0):c)).join('');
+    const marks={underline:'\u0332',doubleUnderline:'\u0333',strike:'\u0336',slash:'\u0337'};
+    if(marks[type]) return Array.from(text,c=>c===' '?c:c+marks[type]).join('');
+    if(type==='stars') return `✦ ${text.split('').join(' ✦ ')} ✦`;
+    if(type==='hearts') return `♡ ${text.split('').join(' ♡ ')} ♡`;
+    if(type==='brackets') return `『 ${text} 』`;
+    if(type==='spacing') return Array.from(text).join(' ');
+    return text;
+  }
+  function render() {
+    const text=source.value;
+    count.textContent=Array.from(text).length;
+    const q=search.value.trim().toLowerCase();
+    const visible=styles.filter(([name,category])=>(filter==='all'||category===filter)&&name.toLowerCase().includes(q));
+    total.textContent=`(${visible.length})`;
+    results.innerHTML='';
+    if(!visible.length){results.innerHTML='<div class="empty">Bu aramayla eşleşen stil bulunamadı.</div>';return;}
+    visible.forEach(([name,category,type])=>{
+      const value=convert(text,type);
+      const card=document.createElement('article');card.className='item';
+      const head=document.createElement('div');head.className='item-head';
+      const title=document.createElement('span');title.className='name';title.textContent=name;
+      head.append(title);
+      const preview=document.createElement('div');preview.className='preview';preview.textContent=value||'Önizleme burada görünecek';
+      const actions=document.createElement('div');actions.className='item-actions';
+      const btn=document.createElement('button');btn.className='copy';btn.textContent='Kopyala ↗';
+      btn.addEventListener('click',async()=>{
+        try{await navigator.clipboard.writeText(value);btn.textContent='Kopyalandı ✓';btn.classList.add('done');setTimeout(()=>{btn.textContent='Kopyala ↗';btn.classList.remove('done')},1300);}
+        catch{preview.focus?.();btn.textContent='Kopyalama başarısız';}
+      });
+      actions.append(btn);card.append(head,preview,actions);results.append(card);
+    });
+  }
+  source.addEventListener('input',render);search.addEventListener('input',render);
+  document.querySelector('#clear').addEventListener('click',()=>{source.value='';render();source.focus();});
+  document.querySelector('#filters').addEventListener('click',e=>{
+    const btn=e.target.closest('[data-filter]');if(!btn)return;
+    filter=btn.dataset.filter;
+    document.querySelectorAll('.filter').forEach(x=>x.classList.toggle('active',x===btn));render();
+  });
+  render();
+})();
+</script>
+</body>
+</html>
